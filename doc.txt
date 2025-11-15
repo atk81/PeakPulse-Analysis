@@ -1,0 +1,480 @@
+# Product Analyst Assignment
+
+At Fam, our Product Analysts play a critical role in driving data-informed decisions across our product portfolio. This take-home assignment simulates the real work you'd do in this role and helps us understand your approach to analyzing product data, deriving insights, and communicating recommendations.
+
+## 📱 Product Statement
+
+You'll be analyzing data from our fitness wearable application, "PeakPulse," which is similar to Whoop. PeakPulse helps users track recovery, strain, sleep quality, and overall health metrics through a dedicated wearable device and companion app. The app operates on a subscription model, with access requiring an active membership and purchase of the wearable device.
+
+### **🎯 Key Business Goals:**
+
+- 🔄 Increase user retention and engagement
+- 💲 Improve conversion from free to premium subscription
+- 😊 Enhance overall user satisfaction
+
+## 📝 Assignment Tasks 📝
+
+### 🔍 Part 1: Data Exploration & Analysis
+
+You have access to the following CSV datasets:
+
+- 👤 **users.csv**: Contains user demographics and account details
+- 📲 **app_sessions.csv**: Contains app session data
+- 🔔 **events.csv**: Contains user in-app actions and events
+- 💳 **subscriptions.csv**: Contains subscription purchase information
+- 🏋️‍♀️ **workouts.csv**: Contains workout completion data
+- 📈 **daily_scores.csv**: Contains user fitness metric data
+
+### **Data Analysis Tasks:**
+
+1. 📊 Analyze user retention patterns over the past 3 months
+2. 🔗 Identify which features correlate most strongly with user retention
+3. 🛒 Examine the conversion funnel from free users to premium subscribers
+4. ⚠️ Investigate any anomalies or concerning trends in the data
+5. 👋 Analyze the onboarding funnel to identify drop-off points
+6. 🔄 Compare behavior patterns between retained users and churned users
+7. ⏱️ Examine session frequency and duration across user segments
+
+You may use any tools you're comfortable with for this analysis (SQL, Excel, etc.). Please document your methodology and include your code or queries as part of your submission.
+
+### 💡 Part 2: Problem Identification & Solution
+
+Based on your analysis:
+
+1. 🔍 Identify the most significant issue(s) impacting our business goals
+2. 💰 Quantify the business impact of these issue(s)
+3. 🚀 Develop 2-3 data-backed recommendations to address these issue(s)
+4. 📏 Outline how you would measure the success of your recommendations
+
+### 🎤 Part 3: Presentation
+
+Create a presentation (5-7 slides) that effectively communicates:
+
+1. 💫 Your key findings and insights
+2. 📉 The business impact of the issues identified
+3. ✅ Your recommendations with supporting data
+4. 🛠️ Implementation considerations and success metrics
+
+## 📚 Provided Resources
+
+- 📁 CSV datasets (attached to this assignment)
+- 🗂️ Database schema documentation (attached)
+- 📄 Product documentation with feature descriptions (attached)
+
+## ⭐ Evaluation Criteria
+
+Your submission will be evaluated based on:
+
+1. **🧮 Technical Proficiency:** SQL skills, data manipulation capabilities, and analytical approach
+2. **💭 Insight Quality:** Depth of insights and ability to identify meaningful patterns
+3. **💼 Business Acumen:** Understanding of product goals and user behaviour
+4. **🗣️ Communication:** Clarity of presentation and storytelling effectiveness
+5. **🎯 Recommendations:** Practicality and potential impact of suggested solutions
+
+## 📥 Submission Guidelines
+
+- ⏰ Complete the assignment within 4 days of receiving it
+- 💻 Submit your analysis code/queries (SQL, Python, R, etc.) with clear comments
+- 📑 Submit your presentation in Notion/PDF/PPT. Please mention any assumptions you’ve made.
+- ℹ️ If using tools beyond basic spreadsheet software, include instructions for running your code
+
+## ⏱️ Time Expectation
+
+We expect this assignment to take approximately 4 days to complete. We respect your time, so please focus on depth of analysis rather than breadth.
+
+## ❓ Questions?
+
+If you have any questions or need clarification, please contact us at hiring@fampay.in
+
+Good luck, and we look forward to seeing your analysis! 🍀
+
+---
+
+## 📄 *PeakPulse Product Specs (read for detailed product understanding)*
+
+## Product Overview
+
+PeakPulse is a fitness wearable and mobile application focused on recovery, strain, and sleep optimization. Similar to Whoop, PeakPulse provides users with actionable insights about their body's performance without screens or distractions on the device itself. The product operates on a subscription model, where users purchase the wearable device and maintain an active membership to access the platform.
+
+## Business Goals
+
+1. **Increase User Retention**: Aim for 85% subscription renewal rate
+    - **What do we mean by retention?**
+        
+        ### Active User
+        
+        For PeakPulse analytics, a user is considered "active" if they meet ANY of the following criteria within the specified time period:
+        
+        1. **App Activity**: User opened the app and had at least one session lasting 30+ seconds
+        2. **Device Sync**: User synced their PeakPulse device with the app
+        3. **Feature Usage**: User engaged with at least one core feature (viewed recovery, strain, or sleep data)
+        4. **Physical Activity**: User recorded at least one workout or activity
+        
+        This definition applies to various time-based activity metrics:
+        
+        - **DAU (Daily Active User)**: User was active on a specific day
+        - **WAU (Weekly Active User)**: User was active at least once during a 7-day period
+        - **MAU (Monthly Active User)**: User was active at least once during a 30-day period
+        
+        ### Inactive User
+        
+        A user is considered "inactive" if they do not meet any of the active user criteria within the specified timeframe, but still have a valid subscription.
+        
+        ## Retention Definitions
+        
+        ### Retention Rate
+        
+        The percentage of users from a cohort who remain active after a specific period:
+        
+        - **D1 Retention**: Percentage of users who were active on the day after sign-up
+        - **D7 Retention**: Percentage of users who were active 7 days after sign-up
+        - **D30 Retention**: Percentage of users who were active 30 days after sign-up
+        - **D90 Retention**: Percentage of users who were active 90 days after sign-up
+2. **Improve Daily Engagement**: Target 90% daily app open rate among active users
+3. **Boost Feature Adoption**: Increase usage of sleep coaching features by 35% quarter-over-quarter
+4. **Grow Community Engagement**: Increase team challenge participation by 30% year-over-year
+
+## User Journey
+
+The typical user journey in PeakPulse includes:
+
+1. **Onboarding**: Device purchase, app installation, account creation, device pairing, initial calibration (7-14 days)
+2. **Discovery**: Understanding recovery, strain, and sleep metrics, exploring app features
+3. **Engagement**: Regular checking of daily scores, reviewing insights, adjusting behavior based on recommendations
+4. **Community**: Joining teams, participating in challenges, sharing achievements
+5. **Advanced Usage**: Using journal features, correlating behaviors with metrics, accessing coaching
+
+## Feature Categories
+
+### Core Features (All Subscription-based)
+
+1. **Recovery Monitoring**
+    - Daily recovery score (0-100%)
+    - Recovery trends analysis
+    - Recommendations based on recovery state
+    - Physiological indicators (HRV, resting heart rate, respiratory rate)
+2. **Strain Tracking**
+    - Daily strain score (0-21.0 scale)
+    - Activity detection and classification
+    - Strain coach (recommended exertion levels)
+    - Cardiovascular load monitoring
+3. **Sleep Analysis**
+    - Sleep performance score
+    - Sleep stages tracking (light, REM, deep, awake)
+    - Sleep coach (recommended sleep needs)
+    - Sleep consistency metrics
+    - Disturbance detection
+4. **Health Monitor**
+    - Daily health check
+    - Respiratory rate tracking
+    - Heart rate monitoring
+    - Potential illness detection
+    - Long-term trends visualization
+
+### Additional Features
+
+1. **Journal & Behaviors**
+    - Daily journaling capability
+    - Behavior tracking (alcohol, caffeine, medication, etc.)
+    - Correlation analysis between behaviors and metrics
+    - Custom tags for activities
+2. **Coaching & Insights**
+    - Weekly and monthly performance assessments
+    - Personalized recommendations
+    - Educational content on physiological metrics
+    - Export capabilities for advanced analysis
+3. **Community Features**
+    - Team creation and joining
+    - Challenges and leaderboards
+    - Achievement sharing
+    - Anonymized peer comparisons
+
+## Subscription Options
+
+1. **Monthly**: $30/month
+2. **Annual**: $300/year ($25/month equivalent)
+3. **Bi-annual**: $240 ($40/month equivalent)
+
+All plans require a separate one-time purchase of the PeakPulse device ($300)
+
+## Key Performance Indicators (KPIs)
+
+1. **Acquisition**
+    - New user registrations
+    - Device activation rate
+    - Cost per acquisition (CPA)
+    - Conversion rate by acquisition source
+2. **Engagement**
+    - Daily/Weekly/Monthly active users (DAU/WAU/MAU)
+    - App open frequency
+    - Feature usage distribution
+    - Average time spent in app
+    - Wearing time percentage (device on wrist)
+3. **Retention**
+    - D7, D30, D90, D180, D365 retention rates
+    - Subscription renewal rate
+    - Churn rate by cohort
+    - Device reactivation rate
+4. **Monetization**
+    - Lifetime value (LTV)
+    - Average revenue per user (ARPU)
+    - Upgrade rate (monthly to annual)
+    - Add-on purchases (replacement bands, etc.)
+
+## Recent Product Updates
+
+1. **Version 3.0 (Released 2022-12-15)**
+    - Respiratory rate tracking
+    - Advanced sleep analytics
+    - Team challenges feature
+2. **Version 3.1 (Released 2023-01-15)**
+    - Health monitor feature
+    - Improved strain calibration
+    - Expanded journal capabilities
+    - Performance improvements
+
+## Known Issues
+
+1. Some users report sleep detection issues when sharing a bed with a partner
+2. Activity detection sometimes miscategorizes specific non-standard exercises
+3. Device battery life degradation after approximately 12 months of use
+4. App crashes during team challenge creation on older Android devices
+
+## Market Context
+
+PeakPulse competes in the premium fitness wearable marketplace with several key competitors:
+
+1. **Whoop**: Market leader, focused on recovery and strain for athletes
+2. **Oura Ring**: Sleep-focused wearable with expanding fitness features
+3. **Fitbit Premium**: Mass-market option with subscription tier
+4. **Apple Watch/Health**: Mainstream option with broad but less specialized tracking
+
+Our key differentiators include:
+
+- Superior recovery algorithm accuracy
+- More comprehensive sleep coaching
+- Better community and team features
+- Advanced behavior correlation analytics
+
+## Target Audience
+
+1. **Primary**: Performance-focused individuals aged 25-45, including amateur athletes, fitness enthusiasts, and health-optimizers
+2. **Secondary**: Health-conscious professionals aged 30-55 interested in improving recovery and sleep
+3. **Tertiary**: Professional athletes and teams (B2B segment)
+
+## Data Collection
+
+The device and app collect the following data types:
+
+- Continuous heart rate
+- Heart rate variability (HRV)
+- Respiratory rate
+- Accelerometer data
+- Sleep stages and patterns
+- User-logged behaviors and journal entries
+- Activity types and durations
+- User demographics and preferences
+
+All data is encrypted and anonymized for analytical purposes in compliance with GDPR, CCPA, and other applicable regulations.
+
+## 🗂️ *Database schema*
+```sql
+-- Database Schema for PeakPulse Application
+
+-- Users Table
+CREATE TABLE users (
+    user_id VARCHAR(36) PRIMARY KEY,
+    created_at TIMESTAMP NOT NULL,
+    country VARCHAR(50),
+    device_model VARCHAR(20),
+    app_platform VARCHAR(10),
+    app_version VARCHAR(10),
+    age_group VARCHAR(10),
+    gender VARCHAR(10),
+    acquisition_source VARCHAR(30),
+    notification_enabled BOOLEAN,
+    last_sync_date TIMESTAMP,
+    calibration_complete BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- Subscriptions Table
+CREATE TABLE subscriptions (
+    subscription_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    subscription_start_date TIMESTAMP NOT NULL,
+    subscription_end_date TIMESTAMP,
+    plan_type VARCHAR(20) NOT NULL,
+    initial_price DECIMAL(10,2),
+    renewal_price DECIMAL(10,2),
+    currency VARCHAR(3),
+    payment_method VARCHAR(20),
+    is_canceled BOOLEAN DEFAULT FALSE,
+    cancellation_date TIMESTAMP,
+    cancellation_reason VARCHAR(100)
+);
+
+-- Daily Scores Table
+CREATE TABLE daily_scores (
+    score_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    date DATE NOT NULL,
+    recovery_score INTEGER,
+    strain_score DECIMAL(4,1),
+    sleep_score INTEGER,
+    calculated_at TIMESTAMP,
+    has_journal_entry BOOLEAN DEFAULT FALSE,
+    active_minutes INTEGER,
+    is_complete BOOLEAN DEFAULT TRUE
+);
+
+-- Sleep Data Table
+CREATE TABLE sleep_data (
+    sleep_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    score_id VARCHAR(36) REFERENCES daily_scores(score_id),
+    sleep_start TIMESTAMP NOT NULL,
+    sleep_end TIMESTAMP NOT NULL,
+    time_in_bed_minutes INTEGER,
+    total_sleep_minutes INTEGER,
+    rem_sleep_minutes INTEGER,
+    deep_sleep_minutes INTEGER,
+    light_sleep_minutes INTEGER,
+    awake_minutes INTEGER,
+    sleep_latency_minutes INTEGER,
+    disturbances INTEGER,
+    respiratory_rate DECIMAL(4,2),
+    is_nap BOOLEAN DEFAULT FALSE
+);
+
+-- Activity Data Table
+CREATE TABLE activity_data (
+    activity_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    score_id VARCHAR(36) REFERENCES daily_scores(score_id),
+    activity_start TIMESTAMP NOT NULL,
+    activity_end TIMESTAMP,
+    activity_type VARCHAR(30),
+    strain_score DECIMAL(4,1),
+    average_heart_rate INTEGER,
+    max_heart_rate INTEGER,
+    calories_burned INTEGER,
+    distance_km DECIMAL(6,2),
+    detected_automatically BOOLEAN DEFAULT TRUE,
+    gps_enabled BOOLEAN DEFAULT FALSE
+);
+
+-- Heart Rate Data Table (high volume)
+CREATE TABLE heart_rate_data (
+    hr_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    timestamp TIMESTAMP NOT NULL,
+    heart_rate INTEGER,
+    activity_state VARCHAR(20),
+    is_device_worn BOOLEAN DEFAULT TRUE
+);
+
+-- HRV Data Table
+CREATE TABLE hrv_data (
+    hrv_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    date DATE NOT NULL,
+    time_of_day VARCHAR(20),
+    hrv_ms DECIMAL(6,2),
+    sample_duration_seconds INTEGER,
+    related_to_sleep_id VARCHAR(36) REFERENCES sleep_data(sleep_id)
+);
+
+-- Journal Entries Table
+CREATE TABLE journal_entries (
+    journal_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    score_id VARCHAR(36) REFERENCES daily_scores(score_id),
+    entry_date DATE NOT NULL,
+    alcohol_consumed BOOLEAN,
+    alcohol_doses INTEGER,
+    caffeine_consumed BOOLEAN,
+    caffeine_mg INTEGER,
+    medication_taken BOOLEAN,
+    late_meal BOOLEAN,
+    screen_time_before_bed BOOLEAN,
+    stress_level INTEGER,
+    muscle_soreness INTEGER,
+    notes TEXT,
+    custom_tags JSONB
+);
+
+-- App Sessions Table
+CREATE TABLE app_sessions (
+    session_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    session_start TIMESTAMP NOT NULL,
+    session_end TIMESTAMP,
+    session_duration_seconds INTEGER,
+    platform VARCHAR(10),
+    app_version VARCHAR(10),
+    is_crashed BOOLEAN DEFAULT FALSE,
+    entry_point VARCHAR(30)
+);
+
+-- App Events Table (high volume)
+CREATE TABLE app_events (
+    event_id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    session_id VARCHAR(36) REFERENCES app_sessions(session_id),
+    event_time TIMESTAMP NOT NULL,
+    event_name VARCHAR(50) NOT NULL,
+    feature_category VARCHAR(30),
+    screen_name VARCHAR(50),
+    event_properties JSONB,
+    app_version VARCHAR(10)
+);
+
+-- Teams Table
+CREATE TABLE teams (
+    team_id VARCHAR(36) PRIMARY KEY,
+    team_name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP NOT NULL,
+    created_by_user_id VARCHAR(36) REFERENCES users(user_id),
+    team_type VARCHAR(20),
+    is_private BOOLEAN DEFAULT FALSE,
+    member_count INTEGER DEFAULT 1
+);
+
+-- Team Memberships Table
+CREATE TABLE team_memberships (
+    membership_id VARCHAR(36) PRIMARY KEY,
+    team_id VARCHAR(36) REFERENCES teams(team_id),
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    joined_at TIMESTAMP NOT NULL,
+    membership_status VARCHAR(20),
+    is_admin BOOLEAN DEFAULT FALSE,
+    share_recovery BOOLEAN DEFAULT TRUE,
+    share_strain BOOLEAN DEFAULT TRUE,
+    share_sleep BOOLEAN DEFAULT TRUE
+);
+
+-- Team Challenges Table
+CREATE TABLE team_challenges (
+    challenge_id VARCHAR(36) PRIMARY KEY,
+    team_id VARCHAR(36) REFERENCES teams(team_id),
+    challenge_name VARCHAR(100) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    challenge_type VARCHAR(30),
+    target_value DECIMAL(10,2),
+    created_by_user_id VARCHAR(36) REFERENCES users(user_id),
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- Challenge Participation Table
+CREATE TABLE challenge_participation (
+    participation_id VARCHAR(36) PRIMARY KEY,
+    challenge_id VARCHAR(36) REFERENCES team_challenges(challenge_id),
+    user_id VARCHAR(36) REFERENCES users(user_id),
+    current_value DECIMAL(10,2),
+    last_updated TIMESTAMP,
+    completed BOOLEAN DEFAULT FALSE,
+    rank INTEGER
+);
+```
